@@ -1,0 +1,6 @@
+first()
+# cdll.display()
+# cdll.delete_at_first()
+# cdll.display()
+# cdll.delete_at_first()
+# cdll.display()

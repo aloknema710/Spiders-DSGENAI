@@ -1,0 +1,43 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<div class="container mt-4">
+  {% if labtech %}
+  <h3 class="text-center">Welcome Lab Technician</h3>
+
+  {% endif %}
+  <br />
+  <div class="jumbotron home-jumbotron text-center text-white">
+    <h1 class="display-4">HTK HOSPITAL</h1>
+    <p class="lead">Your Health, Our Priority</p>
+
+    <hr class="my'-4" />
+  </div>
+  <br />
+  {% if labtech %} {% comment %} labtech {% endcomment %}
+  <div class="text-center mt-4">
+    {% comment %}
+    <h5>Name: {{ request.user.username }}</h5>
+    <h6>Emp ID: {{ labtech.emp_id }}</h6>
+    {% endcomment %}
+    
+
+    <a href="{% url 'all_tests' %}" class="btn btn-success">All Tests</a>
+    <a href="{% url 'dashboard' %}" class="btn btn-info">Dashboard</a>
+    <a href="#" class="btn btn-danger">Discharge</a>
+    <br />
+  </div>
+  
+
+  {% else %} {% comment %} normal user {% endcomment %}
+  <a href="{% url 'alldoctors' %}" class="btn btn-primary">Find Doctors</a>
+  <a href="{% url 'treatments' %}" class="btn btn-primary">Treatments</a>
+  <a href="{% url 'book_treatments' %}" class="btn btn-primary"
+    >Book Appointment</a
+  >
+
+  {% endif %}
+  <br />
+
+    <br />
+</div>
+{% endblock %}

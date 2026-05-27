@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <h1>My name is {{name1}} and this is simple dtl</h1>
+         <hr>
+     <h1>Now Lets see comlpex dtl</h1>
+     {% for i in cars %}
+        <h5>{{forloop.counter}}.{{i}}</h5>
+     {% endfor %}
+         <hr>
+     <h1>Cars with rating more than 4</h1>
+     {% for i in car_details %}
+        {% if i.rating > 4.6 %}
+            <h3>{{i.name}}</h3>
+        {% endif %}
+     {% endfor %}
+         <hr>
+     <h1>List of Cars</h1>
+     <table border="1px">
+        <tr>
+            <th>Name</th>
+            <th>Color</th>
+            <th>Price</th>
+            <th>Rating</th>
+        </tr>
+        {% for j in car_details %}
+            <tr>
+                <td>{{j.name}}</td>
+                <td>{{j.color}}</td>
+                <td>{{j.price}}</td>
+                <td>{{j.rating}}</td>
+            </tr>
+        {% endfor %}
+     </table>
+     <br>
+     <a href="/">Go back</a>
+    
+</body>
+</html>

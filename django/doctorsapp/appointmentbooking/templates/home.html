@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center">
+    <h1 class="mb-4">Doctor Appointment System</h1>
+
+    <a class="btn btn-primary m-2" href="{% url 'all_doctors' %}">View Doctors</a>
+    <a class="btn btn-success m-2" href="{% url 'treatments' %}">View Treatments</a>
+    <a class="btn btn-warning m-2" href="{% url 'treatment_cards' %}">Book Appointment</a>
+</div>
+{% endblock %}

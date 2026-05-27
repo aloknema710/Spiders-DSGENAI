@@ -1,0 +1,42 @@
+{% include 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h4>hello this is all doctors</h4>
+
+    <div class="row g-4">   
+
+        {% for doctor in doctors %}
+        <div class="col-md-6">
+
+            <div class="card p-3 shadow-sm h-100">
+                <div class="row align-items-center">
+
+                    <div class="col-8">
+                        <h5>{{ doctor.name }}</h5>
+                        <p>Age: {{ doctor.age }}</p>
+                        <p>{{ doctor.specialized }}</p>
+                    </div>
+
+                    <!-- RIGHT -->
+                    <div class="col-4 text-end">
+                        {% if doctor.image %}
+                            <img src="{{ doctor.image.url }}" class="rounded-circle" width="80" height="80">
+                        {% else %}
+                            <img src="{% static 'images/user.png' %}" class="rounded-circle" width="150">
+                        {% endif %}
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

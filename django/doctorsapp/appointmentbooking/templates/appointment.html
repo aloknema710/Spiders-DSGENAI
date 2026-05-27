@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Doctors for {{ treatment.treatment_name }}</h2>
+
+<div class="row">
+{% for doctor in doctors %}
+    <div class="col-md-4">
+        <div class="card p-3 mb-3 shadow">
+            <h5>{{ doctor.name }}</h5>
+            <p>{{ doctor.specialization }}</p>
+
+            <a href="{% url 'book_appointment' doctor.id treatment.id %}" 
+               class="btn btn-success">
+                Book Appointment
+            </a>
+        </div>
+    </div>
+{% empty %}
+    <p>No doctors available</p>
+{% endfor %}
+</div>
+{% endblock %}

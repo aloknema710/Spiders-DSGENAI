@@ -1,0 +1,4 @@
+echo *.zip >> .gitignore
+echo *.pdf >> .gitignore
+echo .venv/ >> .gitignore
+echo __pycache__/ >> .gitignore
